@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Erdős 250 — A proof by partial fractions
+  description: For each integer base $b\ge 2$, the sum of $\sigma(n)/b^n$ over the positive integers is irrational.
+    Here $\sigma(n)$ is the sum of the positive divisors of $n$. The proof also identifies a Lambert series with
+    the same limit.
+  authors:
+  - C. M. Hong
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - C. M. Hong
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: 'Erdős Problem 250: A Short, Lean-Verified Proof by Partial Fractions'
+  authors:
+  - C. M. Hong
+  type: preprint
+  id: 10.5281/zenodo.25645813
+  location: https://doi.org/10.5281/zenodo.25645813
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+- title: Erdős Problem 250
+  type: problem statement
+  location: https://www.erdosproblems.com/250
+  relationship: background
+  author_endorsement: n/a
+related_formalizations:
+- id: https://zenodo.org/records/25645813
+  relationship: adapts
+  note: Port of the Lean 4.29.0 supplement Erdos_250_Lean_Zenodo.zip to Lean 4.37.1 with a separate comparison statement
+    and solution.
+status:
+  scope: The divisor and Lambert series have the same irrational limit for all integer bases at least two. The second
+    presentation of the base-two case uses ArithmeticFunction.sigma.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Orly AI
+    - OpenAI Codex
+    framework: Orchestration AI
+    tool_setup: Local model assistance, external AI tools from Anthropic and OpenAI, Lean 4 and Mathlib tactics.
+      Codex prepared the comparison project and port.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local machine and hosted services
+    prompting_notes: Formalize the result and check its scope against the paper. Prepare a separate Lean project
+      for comparison.
+  spend_usd: not tracked
+  notes: Research assistance from Orchestration AI, Orly AI, Anthropic and OpenAI. Formalization with Lean 4 and
+    Mathlib. Research programme at OrchestrationAI.com, Abu Dhabi, UAE. Model versions and the division of work
+    on individual lemmas were not recorded here.
+fidelity:
+  divergences: The divisor and Lambert series have the same irrational limit for all integer bases at least two.
+    The second presentation of the base-two case uses ArithmeticFunction.sigma.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Compared the stated hypotheses with the corresponding source declarations. Independent human review and
+    Palomar review are pending.
+alignment:
+  namespace: Hong250
+  statements:
+  - source: 'Erdős Problem 250: A Short, Lean-Verified Proof by Partial Fractions'
+    lean: Hong250.erdos_250
+    module: Solution
+    status: proved
+    note: The divisor and Lambert series have the same irrational limit for all integer bases at least two. The
+      second presentation of the base-two case uses ArithmeticFunction.sigma.
+  - source: 'Erdős Problem 250: A Short, Lean-Verified Proof by Partial Fractions'
+    lean: Hong250.all_bases
+    module: Solution
+    status: proved
+    note: The divisor and Lambert series have the same irrational limit for all integer bases at least two. The
+      second presentation of the base-two case uses ArithmeticFunction.sigma.
+acknowledgements: Research assistance from Orchestration AI, Orly AI, Anthropic and OpenAI. Formalization with Lean
+  4 and Mathlib. Research programme at OrchestrationAI.com, Abu Dhabi, UAE.
