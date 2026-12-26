@@ -4,7 +4,21 @@
 
 For each integer base $b\ge 2$, the sum of $\sigma(n)/b^n$ over the positive integers is irrational. Here $\sigma(n)$ is the sum of the positive divisors of $n$. The proof also identifies a Lambert series with the same limit.
 
-## What to check
+## Check this repository
+
+[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof source](Erdos250.lean) · [Scope and provenance](formalization.yaml)
+
+With Git, elan and a Linux environment supporting bubblewrap, run the following commands from a fresh clone. The toolchain and Mathlib revision are pinned.
+
+```sh
+lake exe cache get
+lake build
+lake comparator
+```
+
+The repository ports the published development to Lean 4.37.1. The deliberate `sorry` placeholders in the challenge specify the comparison targets. The solution proves those statements from the proof source. The comparison covers both the all-bases result and the base-two formulation.
+
+## Published proof guide
 
 Start with `E250.paper_theorem` in `Erdos250.lean`. The specialization `E250.formal_250` uses Mathlib’s divisor function and expresses the base-two result using `HasSum`.
 
@@ -18,7 +32,7 @@ lake build
 lake env lean Erdos250.lean
 ```
 
-The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper. Any port to a newer toolchain needs its own verification.
+The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper.
 
 ## Credits
 
